@@ -246,6 +246,9 @@ describe("ring-style.mjs (Nicolaou-style rings for any molecule)", { timeout: 30
     // Preserve every geometry, style, text, paint-order and viewport attribute in this comparison.
     const artworkSvg = (svg: string) => svg.replace(/\sdata-structure="[^"]*"/g, "")
       .replace(/data-object-id="ring-(fill|letter)-[^"]*"/g, 'data-object-id="ring-$1"');
+    // The golden was captured when the SVG writer put a text's runs on their own lines. Renderers draw
+    // that whitespace as spaces, so the writer now keeps the runs touching; drop it here too.
+    const touchingRuns = (svg: string) => svg.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g, (text) => text.replace(/>\s+</g, "><"));
     const temp = mkdtempSync(join(tmpdir(), "ring-style-golden-"));
     try {
       for (const name of ["cholesterol", "morphine", "strychnine"]) {
@@ -257,7 +260,7 @@ describe("ring-style.mjs (Nicolaou-style rings for any molecule)", { timeout: 30
           const code = await runCli(["render-document", "--document", file, "--out", out, "--format", "both"],
             { stdout: (line) => stdout.push(line), stderr: (line) => stderr.push(line) });
           expect(code, stderr.join("\n") + stdout.join("\n")).toBe(0);
-          const previous = read(join(golden, base + ".svg"));
+          const previous = touchingRuns(read(join(golden, base + ".svg")));
           expect(artworkSvg(read(out + ".svg")), base).toBe(artworkSvg(previous));
           // Rasterize the captured SVG with this host's fonts, so macOS and Windows can both
           // compare the captured and current picture without cross-platform font substitutions.
