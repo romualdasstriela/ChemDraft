@@ -887,11 +887,17 @@ function semanticArrowExportKind(graphic: GraphicObject): SemanticArrowExportKin
     graphic.data.artToolId === "reactionArrow" ||
     graphic.data.artToolId === "reactionArrowBold" ||
     graphic.data.artToolId === "reactionArrowDashed" ||
+    graphic.data.artToolId === "reactionArrowDashedNarrow" ||
+    graphic.data.artToolId === "reactionArrowDashedBold" ||
     graphic.data.artToolId === "reactionArrowNarrow"
   ) {
     return "forward";
   }
-  if (graphic.data.artToolId === "resonanceArrow") {
+  if (
+    graphic.data.artToolId === "resonanceArrow" ||
+    graphic.data.artToolId === "resonanceArrowNarrow" ||
+    graphic.data.artToolId === "resonanceArrowBold"
+  ) {
     return "resonance";
   }
   if (graphic.data.artToolId === "equilibriumArrow") {

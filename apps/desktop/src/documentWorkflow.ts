@@ -420,8 +420,12 @@ export type NativeArtToolId =
   | "reactionArrow"
   | "reactionArrowBold"
   | "reactionArrowDashed"
+  | "reactionArrowDashedNarrow"
+  | "reactionArrowDashedBold"
   | "reactionArrowNarrow"
   | "resonanceArrow"
+  | "resonanceArrowNarrow"
+  | "resonanceArrowBold"
   | "equilibriumArrow"
   | "retroArrow"
   | "curvedArrow90"
@@ -429,6 +433,8 @@ export type NativeArtToolId =
   | "fishhookArrow"
   | "fishhookCurved"
   | "noReactionArrow"
+  | "noReactionArrowNarrow"
+  | "noReactionArrowBold"
   | "arc270"
   | "arc270Dashed"
   | "arc180"
@@ -577,10 +583,29 @@ export const nativeArtToolDefinitions: readonly NativeArtToolDefinition[] = [
     artPathKind: "line",
     markerEnd: { kind: "filled-arrow", sizePx: 16 }
   }, { ...artOutlineStyle, strokeLineCap: "butt", strokeDasharray: "6 6" }),
+  // The dashed, resonance and no-reaction arrows come in the reaction arrow's three heads.
+  artShapeTool("reactionArrowDashedNarrow", "Dashed Reaction Arrow (Narrow Head)", "path", 82, 46, {
+    artPathKind: "line",
+    markerEnd: { kind: "filled-arrow", sizePx: 16, widthScale: 0.5 }
+  }, { ...artOutlineStyle, strokeLineCap: "butt", strokeDasharray: "6 6" }),
+  artShapeTool("reactionArrowDashedBold", "Dashed Reaction Arrow (Large Head)", "path", 82, 46, {
+    artPathKind: "line",
+    markerEnd: { kind: "filled-arrow", sizePx: 24 }
+  }, { ...artOutlineStyle, strokeLineCap: "butt", strokeDasharray: "6 6" }),
   artShapeTool("resonanceArrow", "Resonance Arrow", "path", 82, 46, {
     artPathKind: "line",
     markerStart: { kind: "filled-arrow", sizePx: 16 },
     markerEnd: { kind: "filled-arrow", sizePx: 16 }
+  }, { ...artOutlineStyle, strokeLineCap: "butt" }),
+  artShapeTool("resonanceArrowNarrow", "Resonance Arrow (Narrow Heads)", "path", 82, 46, {
+    artPathKind: "line",
+    markerStart: { kind: "filled-arrow", sizePx: 16, widthScale: 0.5 },
+    markerEnd: { kind: "filled-arrow", sizePx: 16, widthScale: 0.5 }
+  }, { ...artOutlineStyle, strokeLineCap: "butt" }),
+  artShapeTool("resonanceArrowBold", "Resonance Arrow (Large Heads)", "path", 82, 46, {
+    artPathKind: "line",
+    markerStart: { kind: "filled-arrow", sizePx: 24 },
+    markerEnd: { kind: "filled-arrow", sizePx: 24 }
   }, { ...artOutlineStyle, strokeLineCap: "butt" }),
   // Equilibrium: two parallel half-shafts pointing opposite ways. `markerEnd` heads the forward shaft
   // and `markerStart` the reverse one, so head sizing reuses the ordinary marker handles; each shaft's
@@ -629,6 +654,16 @@ export const nativeArtToolDefinitions: readonly NativeArtToolDefinition[] = [
   artShapeTool("noReactionArrow", "No-Reaction Arrow", "path", 82, 46, {
     artPathKind: "line",
     markerEnd: { kind: "filled-arrow", sizePx: 16 },
+    shaftMark: "cross"
+  }, { ...artOutlineStyle, strokeLineCap: "butt" }),
+  artShapeTool("noReactionArrowNarrow", "No-Reaction Arrow (Narrow Head)", "path", 82, 46, {
+    artPathKind: "line",
+    markerEnd: { kind: "filled-arrow", sizePx: 16, widthScale: 0.5 },
+    shaftMark: "cross"
+  }, { ...artOutlineStyle, strokeLineCap: "butt" }),
+  artShapeTool("noReactionArrowBold", "No-Reaction Arrow (Large Head)", "path", 82, 46, {
+    artPathKind: "line",
+    markerEnd: { kind: "filled-arrow", sizePx: 24 },
     shaftMark: "cross"
   }, { ...artOutlineStyle, strokeLineCap: "butt" }),
   artArcTool("arc270", "Three-quarter Arc", 270, false),
@@ -2136,15 +2171,21 @@ const nativeArrowStyleToolIds = new Set<NativeArtToolId>([
   "reactionArrow",
   "reactionArrowBold",
   "reactionArrowDashed",
+  "reactionArrowDashedNarrow",
+  "reactionArrowDashedBold",
   "reactionArrowNarrow",
   "resonanceArrow",
+  "resonanceArrowNarrow",
+  "resonanceArrowBold",
   "equilibriumArrow",
   "retroArrow",
   "curvedArrow90",
   "curvedArrow180",
   "fishhookArrow",
   "fishhookCurved",
-  "noReactionArrow"
+  "noReactionArrow",
+  "noReactionArrowNarrow",
+  "noReactionArrowBold"
 ]);
 
 /**

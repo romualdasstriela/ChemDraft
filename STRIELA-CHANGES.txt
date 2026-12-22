@@ -460,6 +460,13 @@ Every push to this branch builds a "ChemDraft (dev)" Windows installer in GitHub
      corners, whether the shape or the line is moved, and line ends drawn or dragged near a
      corner snap onto it. Rounded rectangles, circles and other curved shapes do not.
 
+17k. Three heads for every reaction arrow
+   - The dashed, resonance (double-headed) and no-reaction arrows come with the same narrow,
+     standard and large heads as the reaction arrow. Long press on the arrow button shows them
+     in a grid: one row per arrow, narrow to large, then the equilibrium and retrosynthesis
+     arrows. The menu's icons are drawn in one style, so the head sizes are easy to tell apart.
+   - The dashed and resonance variants save to CDXML as the same chemical arrows.
+
 18. Downloads for other users
    - Pushing a tag named ChemDraft_RS-v<date> (for example ChemDraft_RS-v2026.11.16) builds the Windows
      installer and publishes it as a pre-release on this fork's Releases page, with
@@ -546,3 +553,4 @@ f9c1489 Draw bare letter labels without the ? query mark
 (next)  Line and arrow ends snap to other ends, with a circle marking the join
 (next)  Moved lines and arrows snap onto nearby lines like magnets
 (next)  Magnet joins for triangle, star and square rectangle corners and sides
+(next)  Narrow, standard and large heads for dashed, resonance and no-reaction arrows

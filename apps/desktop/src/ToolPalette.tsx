@@ -4790,32 +4790,25 @@ function ArtToolIcon({ commandId }: { commandId: string }) {
     );
   }
 
-  if (toolId === "reactionArrow" || toolId === "reactionArrowBold" || toolId === "reactionArrowDashed" || toolId === "reactionArrowNarrow" || toolId === "noReactionArrow") {
-    const bold = toolId === "reactionArrowBold";
-    const narrow = toolId === "reactionArrowNarrow";
+  if (/^(reactionArrow(Dashed)?|resonanceArrow|noReactionArrow)(Narrow|Bold)?$/.test(toolId)) {
+    // One drawing for the whole family, so a menu row differs only in its heads: narrow, standard, large.
+    const doubleHeaded = toolId.startsWith("resonanceArrow");
+    const [back, half] = toolId.endsWith("Bold") ? [doubleHeaded ? 5 : 6, 4] : toolId.endsWith("Narrow") ? [4.6, 0.7] : [4.4, 2.2];
+    const dashed = toolId.startsWith("reactionArrowDashed");
     return (
       <svg className="art-tool-icon" viewBox="0 0 17 17" aria-hidden="true" focusable="false" data-art-tool-icon={toolId}>
         <path
-          className={["art-tool-stroke", toolId === "reactionArrowDashed" ? "dashed" : ""].filter(Boolean).join(" ")}
-          d="M2 8.5 L13 8.5"
+          className={["art-tool-stroke", dashed ? "dashed" : ""].filter(Boolean).join(" ")}
+          style={{ strokeWidth: 1.3, ...(dashed ? { strokeLinecap: "butt" as const } : {}) }}
+          d={`M${doubleHeaded ? 1.5 + back : 1} 8.5 L${15.6 - back} 8.5`}
         />
-        <path
-          className="art-tool-stroke filled"
-          d={bold ? "M15.4 8.5 L10.6 5.6 L10.6 11.4 Z" : narrow ? "M15 8.5 L11.6 7.5 L11.6 9.5 Z" : "M15 8.5 L11.6 6.5 L11.6 10.5 Z"}
-        />
-        {toolId === "noReactionArrow" ? (
-          <path className="art-tool-stroke" d="M5.6 5.6 L9.4 11.4 M9.4 5.6 L5.6 11.4" />
+        <path className="art-tool-stroke filled" style={{ strokeWidth: 0.7 }} d={`M15.6 8.5 L${15.6 - back} ${8.5 - half} L${15.6 - back} ${8.5 + half} Z`} />
+        {doubleHeaded ? (
+          <path className="art-tool-stroke filled" style={{ strokeWidth: 0.7 }} d={`M1.4 8.5 L${1.4 + back} ${8.5 - half} L${1.4 + back} ${8.5 + half} Z`} />
         ) : null}
-      </svg>
-    );
-  }
-
-  if (toolId === "resonanceArrow") {
-    return (
-      <svg className="art-tool-icon" viewBox="0 0 17 17" aria-hidden="true" focusable="false" data-art-tool-icon={toolId}>
-        <path className="art-tool-stroke" d="M4 8.5 L13 8.5" />
-        <path className="art-tool-stroke filled" d="M15 8.5 L11.6 6.5 L11.6 10.5 Z" />
-        <path className="art-tool-stroke filled" d="M2 8.5 L5.4 6.5 L5.4 10.5 Z" />
+        {toolId.startsWith("noReactionArrow") ? (
+          <path className="art-tool-stroke" style={{ strokeWidth: 1.2 }} d="M3.4 6 L7.4 11 M7.4 6 L3.4 11" />
+        ) : null}
       </svg>
     );
   }

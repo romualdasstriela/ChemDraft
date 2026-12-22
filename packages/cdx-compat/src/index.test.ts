@@ -2311,13 +2311,18 @@ describe("CDXML-compatible ChemDraft envelope", () => {
       }
     });
 
-    for (const artToolId of ["reactionArrowBold", "reactionArrowDashed"]) {
+    for (const artToolId of ["reactionArrowBold", "reactionArrowDashed", "reactionArrowDashedNarrow", "reactionArrowDashedBold"]) {
       const cdxml = exportDocumentToCdxml(
-        documentWithObjects([variantArrow(artToolId, artToolId === "reactionArrowBold" ? 24 : 16)]),
+        documentWithObjects([variantArrow(artToolId, artToolId.endsWith("Bold") ? 24 : 16)]),
         { creationProgram: "T" }
       ).contents;
       expect(cdxml).toContain('GraphicType="Line"');
       expect(cdxml).toContain('ArrowType="FullHead"');
+    }
+    // A resonance arrow is one whatever its heads' size.
+    for (const artToolId of ["resonanceArrowNarrow", "resonanceArrowBold"]) {
+      const cdxml = exportDocumentToCdxml(documentWithObjects([variantArrow(artToolId, 16)]), { creationProgram: "T" }).contents;
+      expect(cdxml).toContain('ArrowType="Resonance"');
     }
 
     // A fishhook DOES have a standard spelling — HalfHead — and it is different chemistry from

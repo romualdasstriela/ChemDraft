@@ -535,7 +535,7 @@
               "submenu": {
                 "type": "command-grid",
                 "title": "Arrow tools",
-                "columns": 4,
+                "columns": 3,
                 "items": [
                   {
                     "commandId": "tool.art.reactionArrowNarrow",
@@ -545,26 +545,57 @@
                   {
                     "commandId": "tool.art.reactionArrow",
                     "label": "Reaction Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow"
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.reactionArrowBold",
                     "label": "Reaction Arrow (Large Head)",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_Bold"
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.reactionArrowDashedNarrow",
+                    "label": "Dashed Reaction Arrow (Narrow Head)",
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.reactionArrowDashed",
                     "label": "Dashed Reaction Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_Dashed"
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.reactionArrowDashedBold",
+                    "label": "Dashed Reaction Arrow (Large Head)",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.resonanceArrowNarrow",
+                    "label": "Resonance Arrow (Narrow Heads)",
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.resonanceArrow",
                     "label": "Resonance Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_Resonance"
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.resonanceArrowBold",
+                    "label": "Resonance Arrow (Large Heads)",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.noReactionArrowNarrow",
+                    "label": "No-Reaction Arrow (Narrow Head)",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.noReactionArrow",
+                    "label": "No-Reaction Arrow",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.noReactionArrowBold",
+                    "label": "No-Reaction Arrow (Large Head)",
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.equilibriumArrow",
@@ -577,12 +608,6 @@
                     "label": "Retrosynthesis Arrow",
                     "icon": "export",
                     "assetName": "Custom_Arrow_Retro"
-                  },
-                  {
-                    "commandId": "tool.art.noReactionArrow",
-                    "label": "No-Reaction Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_No_Reaction"
                   }
                 ],
                 "id": "arrow-tools"
@@ -2659,7 +2684,7 @@
               "submenu": {
                 "type": "command-grid",
                 "title": "Arrow tools",
-                "columns": 4,
+                "columns": 3,
                 "items": [
                   {
                     "commandId": "tool.art.reactionArrowNarrow",
@@ -2669,26 +2694,57 @@
                   {
                     "commandId": "tool.art.reactionArrow",
                     "label": "Reaction Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow"
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.reactionArrowBold",
                     "label": "Reaction Arrow (Large Head)",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_Bold"
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.reactionArrowDashedNarrow",
+                    "label": "Dashed Reaction Arrow (Narrow Head)",
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.reactionArrowDashed",
                     "label": "Dashed Reaction Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_Dashed"
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.reactionArrowDashedBold",
+                    "label": "Dashed Reaction Arrow (Large Head)",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.resonanceArrowNarrow",
+                    "label": "Resonance Arrow (Narrow Heads)",
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.resonanceArrow",
                     "label": "Resonance Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_Resonance"
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.resonanceArrowBold",
+                    "label": "Resonance Arrow (Large Heads)",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.noReactionArrowNarrow",
+                    "label": "No-Reaction Arrow (Narrow Head)",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.noReactionArrow",
+                    "label": "No-Reaction Arrow",
+                    "icon": "export"
+                  },
+                  {
+                    "commandId": "tool.art.noReactionArrowBold",
+                    "label": "No-Reaction Arrow (Large Head)",
+                    "icon": "export"
                   },
                   {
                     "commandId": "tool.art.equilibriumArrow",
@@ -2701,12 +2757,6 @@
                     "label": "Retrosynthesis Arrow",
                     "icon": "export",
                     "assetName": "Custom_Arrow_Retro"
-                  },
-                  {
-                    "commandId": "tool.art.noReactionArrow",
-                    "label": "No-Reaction Arrow",
-                    "icon": "export",
-                    "assetName": "Custom_Arrow_No_Reaction"
                   }
                 ],
                 "id": "arrow-tools"
